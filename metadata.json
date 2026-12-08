@@ -1,0 +1,6 @@
+{
+  "name": "Aura AI",
+  "description": "AI chat assistant with live camera vision, flash & camera switch, noise-resistant voice typing, live voice pause/interrupt controls, and settings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

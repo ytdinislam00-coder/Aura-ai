@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "An AI chat conversation session belonging to a signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the session owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of the conversation session (1 to 120 characters)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "title", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single user or model message inside a user's chat session.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "sessionId": {
+          "type": "string",
+          "description": "Parent session document ID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Message author role."
+        },
+        "content": {
+          "type": "string",
+          "description": "Text content of the message (1 to 32768 characters)."
+        },
+        "sourceMode": {
+          "type": "string",
+          "enum": ["TEXT", "VOICE", "LIVE_VISION"],
+          "description": "Capture mode that originated the message."
+        },
+        "errorFlag": {
+          "type": "boolean",
+          "description": "True if this message represents an error."
+        },
+        "interrupted": {
+          "type": "boolean",
+          "description": "True if AI output was stopped mid-stream by the user."
+        },
+        "hasImage": {
+          "type": "boolean",
+          "description": "True if an image was attached locally when sending."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when message was stored (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "sessionId",
+        "role",
+        "content",
+        "sourceMode",
+        "errorFlag",
+        "interrupted",
+        "hasImage",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": {
+        "$ref": "#/entities/ChatSession"
+      },
+      "description": "Per-user AI chat sessions synced across reinstalls via Google Sign-In."
+    },
+    "/users/{userId}/sessions/{sessionId}/messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ChatMessage"
+      },
+      "description": "Messages belonging to a user's chat session."
+    }
+  }
+}
